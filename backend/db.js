@@ -9,7 +9,11 @@ const pool = new Pool({
     port: process.env.DATABASE_PORT,
     ssl: {
         rejectUnauthorized: false
-    }
+    },
+    max: 1,                       
+    connectionTimeoutMillis: 5000, 
+    idleTimeoutMillis: 10000,
+    query_timeout: 8000,     
 });
 
 // const pool = new Pool({
