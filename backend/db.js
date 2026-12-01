@@ -16,6 +16,10 @@ const pool = new Pool({
     query_timeout: 8000,     
 });
 
+pool.on("error", (err) => {
+  console.error("Unexpected pg pool error:", err.message);
+});
+
 // const pool = new Pool({
 //     connectionString: process.env.DATABASE_URL,
 //     ssl: {
