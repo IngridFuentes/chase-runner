@@ -48,6 +48,16 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.options('*', cors(corsOptions))
 
+app.get('/health', async (req, res) => {
+  try {
+    await pool.query('select 1');
+    res.status(200).json({ status: 'ok' });
+  } catch (err) {
+    console.error('Health check failed:', err.message);
+    res.status(500).json({ status: 'db error' });
+  }
+});
+
 // const port = process.env.PORT || 3000; //do not change this in PRODUCTION. Just do NOT change!
 // const backendUrl = "https://chase-runner-backend.vercel.app"
 
