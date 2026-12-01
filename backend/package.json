@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
