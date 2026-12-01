@@ -1,11 +1,12 @@
 name: Keep Supabase Alive
 on:
   schedule:
-    - cron: '0 0 */5 * *'  # every 5 days
+    - cron: '0 12 * * *'   # daily
+  workflow_dispatch:       
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping backend
-        run: curl https://chase-runner-backend.vercel.app/health
+      - name: Ping backend (hits the database)
+        run: curl --fail --silent --show-error --retry 3 --max-time 30 https://chase-runner-backend.vercel.app/health
